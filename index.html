@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دولة Silent - القوات المشتركة</title>
+    <style>
+        :root {
+            --main-red: #d30000;
+            --glow-red: #ff1a1a;
+            --dark-bg: #050505;
+            --panel-bg: rgba(10, 10, 10, 0.75); /* تأثير الزجاج الشفاف */
+            --text-color: #f5f5f5;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* تم وضع الرابط المباشر للخلفية هنا */
+            background-image: url('https://cdn.discordapp.com/attachments/1231014797642829846/1509089873678700574/Silne.png?ex=6a17e8f7&is=6a169777&hm=dfc6b62bb42e852b4ab087e59234669dc8eba459b3b1abdee380f3825f2a5109&');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-color);
+            background-color: var(--dark-bg);
+        }
+
+        /* طبقة حماية داكنة لإبراز النصوص وفخامة التصميم */
+        .overlay {
+            background: radial-gradient(circle, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.9) 100%);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* شريط علوي بتصميم احترافي متوهج زجاجي */
+        .navbar {
+            background: rgba(5, 5, 5, 0.85);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            border-bottom: 2px solid var(--main-red);
+            box-shadow: 0 4px 25px rgba(211, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* أزرار بتأثير حركي متطور */
+        .btn {
+            background: linear-gradient(135deg, var(--main-red) 0%, #800000 100%);
+            color: white;
+            border: 1px solid #ff4444;
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 10px rgba(211, 0, 0, 0.3);
+            text-shadow: 1px 1px 2px black;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 25px var(--glow-red);
+            background: linear-gradient(135deg, #ff1a1a 0%, var(--main-red) 100%);
+            border-color: white;
+        }
+
+        .btn-discord {
+            background: linear-gradient(135deg, #5865F2 0%, #3b45a6 100%);
+            border-color: #7289da;
+        }
+        .btn-discord:hover {
+            box-shadow: 0 0 25px #5865F2;
+            background: #4752C4;
+        }
+
+        .btn-action { margin: 4px; padding: 8px 14px; font-size: 13px; border-radius: 6px; }
+        .btn-accept { background: #27ae60; border-color: #2ecc71; }
+        .btn-accept:hover { box-shadow: 0 0 20px #2ecc71; background: #2ecc71; }
+        .btn-reject { background: #c0392b; border-color: #e74c3c; }
+        .btn-reject:hover { box-shadow: 0 0 20px #e74c3c; background: #e74c3c; }
+
+        /* الأقسام المنفصلة وتأثير الزجاج (Glassmorphism) */
+        .section {
+            display: none;
+            width: 90%;
+            max-width: 950px;
+            margin: 40px auto;
+            background: var(--panel-bg);
+            backdrop-filter: blur(15px); /* التغبيش الزجاجي */
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(211, 0, 0, 0.1);
+            border: 1px solid rgba(255, 50, 50, 0.2);
+        }
+
+        .active-section {
+            display: block;
+            animation: slideUpFade 0.6s ease forwards;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+        
+        h1 { 
+            font-size: 38px; 
+            color: #fff; 
+            text-shadow: 0 0 15px var(--glow-red), 0 0 30px var(--main-red); 
+            animation: pulseText 2s infinite alternate;
+        }
+
+        @keyframes pulseText {
+            from { text-shadow: 0 0 10px var(--glow-red); }
+            to { text-shadow: 0 0 25px var(--glow-red), 0 0 40px var(--main-red); }
+        }
+
+        h2 { font-size: 26px; color: var(--main-red); border-bottom: 2px solid rgba(211,0,0,0.3); padding-bottom: 12px; }
+
+        /* صناديق معلومات مستقلة */
+        .info-card {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-right: 5px solid var(--main-red);
+            margin-bottom: 30px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        
+        .info-card:hover {
+            box-shadow: 0 0 15px rgba(211,0,0,0.2);
+            background: rgba(10, 10, 10, 0.8);
+        }
+
+        /* النماذج */
+        form { display: flex; flex-direction: column; gap: 20px; }
+        label { font-weight: bold; color: #ddd; font-size: 15px;}
+        input, select, textarea {
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #444;
+            color: white;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--main-red);
+            outline: none;
+            box-shadow: 0 0 15px rgba(211, 0, 0, 0.4);
+            background: rgba(20, 20, 20, 0.9);
+        }
+        input:disabled { opacity: 0.6; cursor: not-allowed; background: rgba(30, 30, 30, 0.5); border-style: dashed; }
+
+        /* الجداول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 15px;
+            text-align: center;
+        }
+        th { background: linear-gradient(180deg, rgba(211,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%); color: var(--glow-red); font-weight: bold; font-size: 16px; }
+        tr { transition: 0.3s; }
+        tr:hover { background-color: rgba(211, 0, 0, 0.1); }
+
+        /* حالات القبول والرفض */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            display: inline-block;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .status-accepted { background: rgba(39, 174, 96, 0.15); color: #2ecc71; border: 1px solid #2ecc71; }
+        .status-rejected { background: rgba(192, 41, 43, 0.15); color: #e74c3c; border: 1px solid #e74c3c; }
+        .status-pending { background: rgba(241, 196, 15, 0.15); color: #f1c40f; border: 1px solid #f1c40f; }
+
+        /* الفوتر */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #888;
+            font-size: 15px;
+            line-height: 1.8;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            text-shadow: 1px 1px 2px black;
+        }
+        .footer strong { color: var(--main-red); font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="navbar">
+            <button class="btn" onclick="navigate('home')">🏠 الصفحة الرئيسية للتقديم</button>
+            <button class="btn" onclick="navigate('recruitment')">🛡️ إدارة القبول والتجنيد</button>
+            <button class="btn" onclick="navigate('presidency')">👑 لوحة الرئاسة</button>
+        </div>
+
+        <div id="home" class="section active-section">
+            <h1>دولة Silent ترحب بكم</h1>
+            <h2>القوات المشتركة</h2>
+
+            <div class="info-card">
+                <h3>📌 القطاعات المتاحة للالتحاق</h3>
+                <ul id="public-sectors-list" style="list-style-type: none; padding: 0; line-height: 2.2;">
+                    </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>🎙️ مواعيد المقابلات الصوتية</h3>
+                <ul id="public-interviews-list" style="list-style-type: none; padding: 0; line-height: 2.2;">
+                    </ul>
+            </div>
+
+            <div class="info-card" style="border-right-color: #2ecc71;">
+                <h3>✅ نتائج القبول الإلكتروني</h3>
+                <p style="font-size: 14px; color: #bbb; text-align: center; margin-bottom: 20px;">يمكنك التحقق من حالة طلبك هنا بناءً على الاسم المعتمد</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الاسم المسجل</th>
+                            <th>القطاع المقدم عليه</th>
+                            <th>النتيجة النهائية</th>
+                        </tr>
+                    </thead>
+                    <tbody id="public-results-table-body">
+                        </tbody>
+                </table>
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 50px 0; box-shadow: 0 0 10px rgba(211,0,0,0.5);">
+
+            <h2>📝 استمارة التقديم الرسمية</h2>
+            <button type="button" class="btn btn-discord" onclick="simulateDiscordLogin()" style="width: 100%; margin-bottom: 25px; font-size: 16px;">ربط وتحقق عن طريق الديسكورد</button>
+            
+            <form id="application-form" onsubmit="submitApplication(event)">
+                <label>الآيدي الخاص بك (لا يمكن التعديل عليه)</label>
+                <input type="text" id="discord-id" placeholder="اضغط على زر التحقق بالديسكورد بالأعلى لتوليد الآيدي تلقائياً..." required disabled>
+
+                <label>الاسم داخل السيرفر</label>
+                <input type="text" id="app-name" required placeholder="اكتب اسمك الثلاثي المعتمد">
+
+                <label>العمر الحقيقي</label>
+                <input type="number" id="app-age" required placeholder="يجب أن يتوافق مع شروط القبول">
+
+                <label>القطاع المراد الالتحاق به</label>
+                <select id="app-sector" required>
+                    </select>
+
+                <label>الخبرات السابقة</label>
+                <textarea id="app-exp" rows="3" required placeholder="اذكر السيرفرات، القطاعات، أو المناصب السابقة التي شغلتها..."></textarea>
+
+                <label>سبب التقديم</label>
+                <textarea id="app-reason" rows="3" required placeholder="لماذا ترغب بالانضمام للقوات المشتركة بدولة Silent؟"></textarea>
+
+                <button type="submit" class="btn" style="font-size: 20px; padding: 18px; margin-top: 15px; letter-spacing: 1px;">إرسال الاستمارة للقيادة</button>
+            </form>
+        </div>
+
+        <div id="recruitment" class="section">
+            <h2>🛡️ إدارة القبول والتجنيد</h2>
+            <p style="text-align: center; color: #aaa; margin-bottom: 30px;">مراجعة طلبات الالتحاق المرفوعة حالياً وتعديل حالاتها المبدئية</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>العمر</th>
+                        <th>الديسكورد ID</th>
+                        <th>القطاع</th>
+                        <th>الخبرات</th>
+                        <th>السبب</th>
+                        <th>القرار الإداري</th>
+                    </tr>
+                </thead>
+                <tbody id="recruitment-table-body">
+                    </tbody>
+            </table>
+        </div>
+
+        <div id="presidency" class="section">
+            <h2>👑 لوحة الرئاسة العامة للجمهورية</h2>
+
+            <div class="info-card">
+                <h3>[1] إدارة القطاعات وحالة التوظيف</h3>
+                <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <input type="text" id="new-sector-name" placeholder="اسم القطاع الجديد" style="flex:2;">
+                    <input type="text" id="new-sector-rank" placeholder="الرتبة المتاحة للتقديم" style="flex:1;">
+                    <button class="btn btn-action" style="padding: 0 25px;" onclick="addSector()">إضافة القطاع</button>
+                </div>
+                <table>
+                    <thead><tr><th>القطاع</th><th>الرتبة المتاحة</th><th>حالة التقديم</th><th>التحكم بالقطاع</th></tr></thead>
+                    <tbody id="admin-sectors-body"></tbody>
+                </table>
+            </div>
+
+            <div class="info-card">
+                <h3>[2] إدارة مواعيد المقابلات الصوتية</h3>
+                <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <input type="text" id="new-interview-time" placeholder="مثال: السبت القادم الساعة 8:00 مساءً" style="flex: 3;">
+                    <button class="btn btn-action" style="padding: 0 25px;" onclick="addInterview()">إضافة الموعد</button>
+                </div>
+                <ul id="admin-interviews-list" style="line-height: 2.5; padding: 0; list-style: none;"></ul>
+            </div>
+
+            <div class="info-card" style="border-right-color: #2ecc71;">
+                <h3>[3] إدارة نتائج القبول الإلكتروني (للعامة)</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                    <input type="text" id="res-name" placeholder="اسم الشخص" style="flex: 1;">
+                    <input type="text" id="res-sector" placeholder="القطاع الخاص به" style="flex: 1;">
+                    <select id="res-status" style="flex: 1;">
+                        <option value="مقبول نهائياً">مقبول نهائياً</option>
+                        <option value="مرفوض">مرفوض</option>
+                        <option value="تحت الفحص">تحت الفحص والمراجعة</option>
+                    </select>
+                    <button class="btn btn-action btn-accept" onclick="addPublishedResult()">نشر النتيجة</button>
+                    <button class="btn btn-action btn-reject" onclick="clearAllPublishedResults()">مسح لوحة النتائج</button>
+                </div>
+                <table>
+                    <thead><tr><th>الاسم</th><th>القطاع</th><th>الحالة المعلنة</th><th>إجراء</th></tr></thead>
+                    <tbody id="admin-results-body"></tbody>
+                </table>
+            </div>
+
+            <div class="info-card" style="border-right-color: #e74c3c; border-left: 5px solid #e74c3c;">
+                <h3>[4] السجلات الشاملة للملتحقين (التحكم الكلي)</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px; align-items: center; background: rgba(255,0,0,0.1); padding: 15px; border-radius: 8px;">
+                    <span style="color: #ccc; font-size: 14px;">تتحكم هذه القائمة بحذف أو مراجعة سجل المتقدمين بالكامل من قاعدة البيانات.</span>
+                    <button class="btn btn-action btn-reject" onclick="deleteAllApplicants()" style="font-size: 15px; padding: 12px 25px; box-shadow: 0 0 15px red;">حذف جميع الاستمارات</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الاسم المتقدم</th>
+                            <th>العمر</th>
+                            <th>القطاع المستهدف</th>
+                            <th>إجراءات الرئاسة الفورية</th>
+                        </tr>
+                    </thead>
+                    <tbody id="presidency-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            جميع الحقوق محفوظة - دولة Silent &copy; 2024<br>
+            <strong>الـقـوات الـمـشـتـركـة</strong>
+        </div>
+    </div>
+
+    <script>
+        // قواعد البيانات المؤقتة المستقلة بالكامل
+        let sectors = [
+            { id: 1, name: "الأمن العام", rank: "جندي أول", isOpen: true },
+            { id: 2, name: "الاستخبارات العامة", rank: "ملازم أول", isOpen: true },
+            { id: 3, name: "قوات الطوارئ الخاصة", rank: "جندي", isOpen: false }
+        ];
+        let interviews = ["يومياً بعد صلاة العشاء بروم الانتظار رسمي"];
+        
+        // النتائج الإلكترونية المستقلة المنشورة بالأسفل
+        let publishedResults = [
+            { id: 1, name: "نايف العتيبي", sector: "الأمن العام", status: "مقبول نهائياً" },
+            { id: 2, name: "سلطان الحربي", sector: "الاستخبارات العامة", status: "تحت الفحص" }
+        ];
+
+        let applications = [];
+
+        // نظام حماية كلمات السر المباشر
+        function navigate(pageId) {
+            if (pageId === 'recruitment') {
+                let pass = prompt("🔒 الرجاء إدخال رمز التحقق الخاص بـ إدارة القبول والتجنيد:");
+                if (pass !== "0101") { alert("❌ خطأ! ليس لديك الصلاحية الأمنية."); return; }
+            } else if (pageId === 'presidency') {
+                let pass = prompt("👑 الرجاء إدخال رمز الأمان الرئاسي الأعلى عالي السرية:");
+                if (pass !== "1010") { alert("⛔ تحذير أمني: رمز المرور خاطئ تماماً!"); return; }
+            }
+
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active-section'));
+            document.getElementById(pageId).classList.add('active-section');
+            updateUI();
+        }
+
+        // محاكاة نظام الديسكورد
+        function simulateDiscordLogin() {
+            const mockId = Math.floor(100000000000000000 + Math.random() * 900000000000000000);
+            document.getElementById('discord-id').value = mockId;
+            alert("✅ تم التحقق بنجاح وربط معرّف الديسكورد الثابت:\nID: " + mockId);
+        }
+
+        // معالجة ورفع الاستمارة
+        function submitApplication(e) {
+            e.preventDefault();
+            const idField = document.getElementById('discord-id').value;
+            if(!idField) { alert("⚠️ تنبيه أمني: يجب تفعيل خيار الربط بالديسكورد أولاً لإتمام التسجيل."); return; }
+
+            const newApp = {
+                id: Date.now(),
+                discordId: idField,
+                name: document.getElementById('app-name').value,
+                age: document.getElementById('app-age').value,
+                sector: document.getElementById('app-sector').value,
+                exp: document.getElementById('app-exp').value,
+                reason: document.getElementById('app-reason').value,
+                status: "قيد المراجعة"
+            };
+
+            applications.push(newApp);
+            
+            let scheduleMsg = interviews.length > 0 ? interviews.join("\n") : "سيتم إرسال موعد لاحق عبر الديسكورد الخاص بك.";
+            alert("✅ لقد تم إرسال استمارتك العسكرية بنجاح للقيادة!\n\n🎙️ مواعيد المقابلات الصوتية المتاحة:\n" + scheduleMsg);
+            
+            e.target.reset();
+            document.getElementById('discord-id').value = ""; 
+            updateUI();
+        }
+
+        // [1] إدارة القطاعات المستقلة
+        function addSector() {
+            let name = document.getElementById('new-sector-name').value;
+            let rank = document.getElementById('new-sector-rank').value;
+            if(name && rank) {
+                sectors.push({ id: Date.now(), name, rank, isOpen: true });
+                document.getElementById('new-sector-name').value = '';
+                document.getElementById('new-sector-rank').value = '';
+                updateUI();
+            }
+        }
+        function toggleSector(id) {
+            let sector = sectors.find(s => s.id === id);
+            if(sector) { sector.isOpen = !sector.isOpen; updateUI(); }
+        }
+        function deleteSector(id) {
+            sectors = sectors.filter(s => s.id !== id);
+            updateUI();
+        }
+
+        // [2] إدارة المقابلات المستقلة
+        function addInterview() {
+            let time = document.getElementById('new-interview-time').value;
+            if(time) {
+                interviews.push(time);
+                document.getElementById('new-interview-time').value = '';
+                updateUI();
+            }
+        }
+        function deleteInterview(index) {
+            interviews.splice(index, 1);
+            updateUI();
+        }
+
+        // [3] إدارة نتائج القبول الإلكتروني المستقلة
+        function addPublishedResult() {
+            let name = document.getElementById('res-name').value;
+            let sector = document.getElementById('res-sector').value;
+            let status = document.getElementById('res-status').value;
+            if (name && sector) {
+                publishedResults.push({ id: Date.now(), name, sector, status });
+                document.getElementById('res-name').value = '';
+                document.getElementById('res-sector').value = '';
+                updateUI();
+            } else {
+                alert("يرجى ملء الاسم والقطاع لإعلان النتيجة.");
+            }
+        }
+        function deletePublishedResult(id) {
+            publishedResults = publishedResults.filter(r => r.id !== id);
+            updateUI();
+        }
+        function clearAllPublishedResults() {
+            if(confirm("هل تود مسح لوحة النتائج بالكامل من الصفحة الرئيسية؟")) {
+                publishedResults = [];
+                updateUI();
+            }
+        }
+
+        // [4] تحكم المتقدمين الكلي والجزئي
+        function updateAppStatus(id, newStatus) {
+            let app = applications.find(a => a.id === id);
+            if(app) {
+                app.status = newStatus;
+                updateUI();
+            }
+        }
+        function deleteApplicant(id) {
+            if(confirm("هل أنت متأكد من حذف هذا الشخص بشكل فردي واستبعاد ملفه؟")) {
+                applications = applications.filter(a => a.id !== id);
+                updateUI();
+            }
+        }
+        function deleteAllApplicants() {
+            if(confirm("🚨 تحذير رئاسي خطير: هل تود مسح بيانات وطلبات جميع المتقدمين نهائياً بضغطة واحدة؟ لا يمكن التراجع عن هذا الإجراء!")) {
+                applications = [];
+                updateUI();
+            }
+        }
+
+        // تشغيل وعرض البيانات بشكل مستقل لكل نافذة
+        function updateUI() {
+            // أ- تحديث القطاعات في الرئيسية والتقديم
+            let publicSectorsList = document.getElementById('public-sectors-list');
+            let appSectorSelect = document.getElementById('app-sector');
+            publicSectorsList.innerHTML = '';
+            appSectorSelect.innerHTML = '';
+            
+            sectors.forEach(sec => {
+                let statusTxt = sec.isOpen ? "<span class='status-badge status-accepted'>التقديم مفتوح حالياً</span>" : "<span class='status-badge status-rejected'>التقديم مغلق مؤقتاً</span>";
+                publicSectorsList.innerHTML += `<li style="background: rgba(255,255,255,0.05); padding: 10px; margin-bottom: 8px; border-radius: 6px; border-right: 3px solid ${sec.isOpen ? '#2ecc71' : '#e74c3c'};">🔹 <strong>${sec.name}</strong> <span style="color:#aaa;">(الرتبة المتاحة للتقديم: <span style='color:#f1c40f'>${sec.rank}</span>)</span> - ${statusTxt}</li>`;
+                if(sec.isOpen) {
+                    appSectorSelect.innerHTML += `<option value="${sec.name}">${sec.name} - رتبة ${sec.rank}</option>`;
+                }
+            });
+
+            // ب- تحديث المواعيد في الرئيسية
+            let publicInterviewsList = document.getElementById('public-interviews-list');
+            publicInterviewsList.innerHTML = '';
+            interviews.forEach(time => { 
+                publicInterviewsList.innerHTML += `<li style="background: rgba(255,255,255,0.05); padding: 10px; margin-bottom: 8px; border-radius: 6px; border-right: 3px solid #3498db;">🔸 ${time}</li>`; 
+            });
+
+            // جـ- تحديث لوحة نتائج القبول المتاحة للمواطنين
+            let publicResBody = document.getElementById('public-results-table-body');
+            publicResBody.innerHTML = '';
+            if(publishedResults.length === 0) {
+                publicResBody.innerHTML = `<tr><td colspan="3" style="color:#888; padding: 20px;">لم يتم الإعلان عن نتائج قبول جديدة اليوم.</td></tr>`;
+            } else {
+                publishedResults.forEach(res => {
+                    let badgeClass = "status-pending";
+                    if(res.status === 'مقبول نهائياً') badgeClass = 'status-accepted';
+                    if(res.status === 'مرفوض') badgeClass = 'status-rejected';
+                    
+                    publicResBody.innerHTML += `
+                        <tr>
+                            <td><strong>${res.name}</strong></td>
+                            <td>${res.sector}</td>
+                            <td><span class="status-badge ${badgeClass}">${res.status}</span></td>
+                        </tr>
+                    `;
+                });
+            }
+
+            // د- تحديث جدول إدارة القبول والتجنيد
+            let recBody = document.getElementById('recruitment-table-body');
+            recBody.innerHTML = '';
+            if(applications.length === 0) {
+                recBody.innerHTML = `<tr><td colspan="7" style="color:#777; padding: 30px;">لا توجد أي استمارات مرفوعة حالياً بانتظار الفرز.</td></tr>`;
+            }
+            applications.forEach(app => {
+                recBody.innerHTML += `
+                    <tr>
+                        <td style="font-weight:bold;">${app.name}</td>
+                        <td>${app.age}</td>
+                        <td style="font-family: monospace; color: #3498db;">${app.discordId}</td>
+                        <td><span style="color:#f1c40f; font-weight:bold;">${app.sector}</span></td>
+                        <td style="font-size: 13px;">${app.exp}</td>
+                        <td style="font-size: 13px;">${app.reason}</td>
+                        <td>
+                            <button class="btn btn-action btn-accept" onclick="updateAppStatus(${app.id}, 'مقبول مبدئياً')">قبول مبدئي</button>
+                            <button class="btn btn-action btn-reject" onclick="updateAppStatus(${app.id}, 'مرفوض قطعي')">رفض الطلب</button>
+                            <br><span style="font-size:12px; color:#aaa; display:inline-block; margin-top:8px;">الحالة الحالية: <br> <strong style="color:white;">${app.status}</strong></span>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // هـ- تحديث جداول الرئاسة - القطاعات
+            let adminSectorsBody = document.getElementById('admin-sectors-body');
+            adminSectorsBody.innerHTML = '';
+            sectors.forEach(sec => {
+                adminSectorsBody.innerHTML += `
+                    <tr>
+                        <td style="font-size:16px;"><strong>${sec.name}</strong></td>
+                        <td style="color:#f1c40f;">${sec.rank}</td>
+                        <td>${sec.isOpen ? '<span class="status-badge status-accepted">مفتوح للعامة</span>' : '<span class="status-badge status-rejected">مغلق بقرار رئاسي</span>'}</td>
+                        <td>
+                            <button class="btn btn-action" style="background:#555; border:none;" onclick="toggleSector(${sec.id})">${sec.isOpen ? 'تعطيل الاستقبال' : 'تفعيل الاستقبال'}</button>
+                            <button class="btn btn-action btn-reject" onclick="deleteSector(${sec.id})">حذف نهائي</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // تحديث المقابلات في الرئاسة
+            let adminInterviewsList = document.getElementById('admin-interviews-list');
+            adminInterviewsList.innerHTML = '';
+            interviews.forEach((time, index) => {
+                adminInterviewsList.innerHTML += `<li style="background: rgba(255,255,255,0.05); padding: 10px; margin-bottom: 5px; border-radius: 6px; display:flex; justify-content:space-between; align-items:center;">
+                    <span>🟢 ${time}</span>
+                    <button class="btn btn-action btn-reject" style="margin:0;" onclick="deleteInterview(${index})">حذف الموعد</button>
+                </li>`;
+            });
+
+            // تحديث النتائج في الرئاسة
+            let adminResBody = document.getElementById('admin-results-body');
+            adminResBody.innerHTML = '';
+            publishedResults.forEach(res => {
+                adminResBody.innerHTML += `
+                    <tr>
+                        <td style="font-weight:bold;">${res.name}</td>
+                        <td>${res.sector}</td>
+                        <td>${res.status}</td>
+                        <td><button class="btn btn-action btn-reject" onclick="deletePublishedResult(${res.id})">إلغاء النشر</button></td>
+                    </tr>
+                `;
+            });
+
+            // تحديث المتقدمين الكلي في الرئاسة
+            let presBody = document.getElementById('presidency-table-body');
+            presBody.innerHTML = '';
+            if(applications.length === 0) {
+                presBody.innerHTML = `<tr><td colspan="4" style="color:#777; padding: 20px;">سجلات المتقدمين فارغة تماماً.</td></tr>`;
+            }
+            applications.forEach(app => {
+                presBody.innerHTML += `
+                    <tr>
+                        <td style="font-size:16px;"><strong>${app.name}</strong></td>
+                        <td>${app.age} سنة</td>
+                        <td style="color:#f1c40f;">${app.sector}</td>
+                        <td>
+                            <button class="btn btn-action btn-accept" style="background:#8e44ad; border-color:#9b59b6;" onclick="updateAppStatus(${app.id}, 'تم تعيينه وتعميده')">تعميد وترقية</button>
+                            <button class="btn btn-action btn-reject" onclick="deleteApplicant(${app.id})">طرد فردي للملف</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // تشغيل الرندر الأولي
+        updateUI();
+    </script>
+</body>
+</html>
